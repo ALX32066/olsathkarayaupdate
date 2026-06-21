@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O/L සත්කාරය | ගණිත සම්මන්ත්‍රණ මාලාව</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            950: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
+
+    <div class="fixed top-0 left-0 w-full z-50 px-0 sm:px-4 md:px-8 pt-0 sm:pt-4">
+        <nav class="max-w-7xl mx-auto glass-nav rounded-none sm:rounded-2xl shadow-md border-b sm:border border-slate-200/40 dark:border-slate-800/40 px-4 sm:px-6 py-3 flex items-center justify-between transition-all">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="admin.html">
+                    <img src="logo.png" alt="O/L සත්කාරය ලාංඡනය" class="w-9 h-9 sm:w-10 sm:h-10 object-contain block cursor-pointer hover:scale-105 transition-transform" title="Admin Panel එකට යන්න">
+                </a>
+                <div>
+                    <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white block leading-tight">O/L සත්කාරය</span>
+                    <span class="text-[9px] sm:text-[10px] text-blue-600 dark:text-blue-400 font-medium tracking-tight">විශ්වවිද්‍යාලයීය ගණිත දායකත්වය</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-1 bg-slate-100/80 dark:bg-slate-900/60 p-1 rounded-xl border border-slate-200/20 dark:border-slate-800/20">
+                <a href="#home" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-white transition-all shadow-sm">ඇරඹුම</a>
+                <a href="#about" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-white transition-all shadow-sm">අරමුණ</a>
+                <a href="#schools" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-white transition-all shadow-sm">සම්මන්ත්‍රණ</a>
+                <a href="#team" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-white transition-all shadow-sm">කණ්ඩායම</a>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase hidden sm:inline-block">Mode</span>
+                <button id="theme-toggle-switch" class="mode-switch-bg relative w-14 h-7 sm:w-16 sm:h-8 rounded-full p-1 transition-all shadow-inner focus:outline-none" title="තේමාව වෙනස් කරන්න">
+                    <div id="switch-circle" class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white shadow-md transition-transform duration-300 flex items-center justify-center" style="transform: translateX(28px);">
+                        <i id="switch-icon" class="fas fa-moon text-blue-500 text-[9px] sm:text-[10px]"></i>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <section id="home" class="relative min-h-[90vh] sm:min-h-[85vh] flex items-center justify-center text-center px-4 overflow-hidden bg-slate-900">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60 dark:opacity-40 transition-opacity duration-300" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=1920');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-50/70 via-slate-50/50 to-slate-50 dark:from-slate-950/70 dark:via-slate-950/50 dark:to-slate-950 transition-colors duration-300"></div>
+        
+        <div class="relative max-w-5xl mx-auto pt-28 pb-12 sm:pt-32 sm:pb-16 z-10 flex flex-col items-center px-2">
+            <span class="inline-flex items-center gap-2 bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-900/50 text-blue-600 dark:text-blue-400 text-[10px] sm:text-xs px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-bold tracking-wide shadow-sm mb-5 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> නොමිලේ පැවැත්වෙන ගණිත සම්මන්ත්‍රණ මාලාව
+            </span>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white leading-[1.25] tracking-tight max-w-4xl mx-auto px-2">O/L සාර්ථකත්වයට අත්වැලක්</h1>
+            <p class="text-xs sm:text-base md:text-lg text-slate-800 dark:text-slate-200 mt-4 sm:mt-6 leading-relaxed max-w-2xl mx-auto font-medium sm:font-semibold py-2 px-3 bg-white/20 dark:bg-slate-950/30 rounded-xl backdrop-blur-[2px]">
+                දිවයිනේ විවිධ විශ්වවිද්‍යාලයන්හි ඉගෙනුම ලබන සිසුන් එකමුතුවෙන්, සාමාන්‍ය පෙළ සිසුන්ගේ ගණිතය විෂය සමත් ප්‍රතිශතය ඉහළ නැංවීම සඳහා ක්‍රියාත්මක වන ස්වේච්ඡා වැඩපිළිවෙළකි.
+            </p>
+            <div class="mt-8 sm:mt-10 w-full sm:w-auto">
+                <a href="#schools" class="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 inline-block text-xs sm:text-sm">
+                    අප ගිය පාසල් නැරඹීමට <i class="fas fa-arrow-right ml-1.5 text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">අපගේ අරමුණ</h2>
+            <div class="h-1 w-10 sm:h-1.5 sm:w-12 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10">
+            <div class="gold-glow-card relative p-6 sm:p-8 rounded-3xl text-center overflow-hidden">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-amber-500/10 text-amber-500 dark:text-yellow-400 rounded-2xl flex items-center justify-center mx-auto text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-book-open"></i></div>
+                <h3 class="text-lg sm:text-xl font-bold mb-3 text-slate-900 dark:text-white">සරල ක්‍රමවේද</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed font-medium">පීඩනයකින් තොරව ගණිත ගැටලු විසඳන කෙටි ක්‍රම සහ පහසු රටාවන් කියාදීම.</p>
+            </div>
+            <div class="gold-glow-card relative p-6 sm:p-8 rounded-3xl text-center overflow-hidden">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-amber-500/10 text-amber-500 dark:text-yellow-400 rounded-2xl flex items-center justify-center mx-auto text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-chart-line"></i></div>
+                <h3 class="text-lg sm:text-xl font-bold mb-3 text-slate-900 dark:text-white">ප්‍රතිඵල වර්ධනය</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed font-medium">පාසල් මට්ටමින් දරුවන්ගේ ලකුණු ප්‍රමාණය කැපී පෙනෙන ලෙස ඉහළ නැංවීම.</p>
+            </div>
+            <div class="gold-glow-card relative p-6 sm:p-8 rounded-3xl text-center overflow-hidden">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-amber-500/10 text-amber-500 dark:text-yellow-400 rounded-2xl flex items-center justify-center mx-auto text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-heart"></i></div>
+                <h3 class="text-lg sm:text-xl font-bold mb-3 text-slate-900 dark:text-white">නොමිලේ සේවාව</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed font-medium">කිසිදු මුදල් අයකිරීමකින් තොරව සම්පූර්ණයෙන්ම ස්වේච්ඡාවෙන් සිදුකරන සත්කාරයකි.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="schools" class="py-16 sm:py-24 bg-slate-100/60 dark:bg-slate-900/20 border-y border-slate-200/40 dark:border-slate-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">පැවැත්වූ සම්මන්ත්‍රණ සහ යාවත්කාලීන කිරීම්</h2>
+                <div class="h-1 w-10 sm:h-1.5 sm:w-12 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+            </div>
+            <div id="school-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">අපේ දේශන මණ්ඩලය</h2>
+            <div class="h-1 w-10 sm:h-1.5 sm:w-12 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+        </div>
+        <div id="teacher-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
+        </div>
+    </section>
+
+    <!-- PREMIUM HIGH-END GALLERY MODAL POPUP -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 backdrop-blur-xl bg-slate-950/70 opacity-0 transition-opacity duration-300">
+        <div class="bg-white/80 dark:bg-slate-900/80 border border-slate-200/50 dark:border-slate-800/50 w-full max-w-4xl max-h-[90vh] rounded-[32px] shadow-2xl flex flex-col overflow-hidden scale-95 transform transition-transform duration-300 relative">
+            
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between bg-white/50 dark:bg-slate-900/50">
+                <div>
+                    <h3 id="modal-school-name" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">පාසලේ නම</h3>
+                    <p id="modal-school-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1">දිනය සහ සිසුන් සංඛ්‍යාව</p>
+                </div>
+                <button onclick="closeGalleryModal()" class="w-10 h-10 rounded-full bg-slate-200/50 dark:bg-slate-800/50 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-red-500 hover:text-white transition-all">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content (Scrollable Gallery) -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-6 custom-scrollbar">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-blue-500 dark:text-blue-400 mb-3"><i class="fas fa-images mr-1"></i> ඡායාරූප එකතුව</h4>
+                    <div id="modal-images-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <!-- Images inject dynamic -->
+                    </div>
+                </div>
+
+                <div id="modal-video-sec" class="hidden">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-500 dark:text-cyan-400 mb-3"><i class="fas fa-video mr-1"></i> වීඩියෝ දර්ශන</h4>
+                    <div id="modal-video-container" class="w-full aspect-video rounded-2xl overflow-hidden shadow-md border border-slate-200/40 dark:border-slate-800/40">
+                        <!-- Video embed dynamic -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#0b0f17] text-slate-400 pt-12 pb-6 border-t border-slate-900 font-sans tracking-wide">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-900">
+            <div class="space-y-3 text-center md:text-left">
+                <h3 class="text-white font-black text-lg tracking-wider">
+                    O/L <span class="text-blue-500">සත්කාරය</span>
+                </h3>
+                <p class="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto md:mx-0">
+                    දිවයිනේ ප්‍රමුඛතම දේශක මණ්ඩලයකගේ මඟපෙන්වීම යටතේ සාමාන්‍යපෙළ විද්‍යා හා ගණිත විෂයන් සඳහා නොමිලේ පවත්වනු ලබන විශේෂ සම්මන්ත්‍රණ මාලාව.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center justify-center space-y-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">සම්බන්ධ වන්න</span>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/30 transition-all">
+                        <i class="fab fa-whatsapp text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/30 transition-all">
+                        <i class="fab fa-youtube text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/30 transition-all">
+                        <i class="fas fa-envelope text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right flex flex-col justify-center items-center md:items-end space-y-1">
+                <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-md font-bold uppercase tracking-wider">
+                    Official Platform
+                </span>
+                <p class="text-[11px] text-slate-600 font-medium mt-1">කලාපීය අධ්‍යාපන ප්‍රගති ප්‍රජාව</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-medium text-slate-600 text-center sm:text-left">
+            <p class="text-slate-500 font-semibold">© 2026 O/L සත්කාරය. All Rights Reserved.</p>
+            <p class="flex items-center justify-center gap-1">
+                Designed & Developed by 
+                <a href="https://github.com/ALX32066" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-400 hover:border-blue-500/50 transition-all font-black tracking-widest uppercase bg-slate-900 px-2 py-1 rounded-md border border-slate-800 shadow-inner flex items-center gap-1.5 group" title="Visit A.L.X. GitHub Profile">
+                    A.L.X. <i class="fab fa-github text-[10px] text-slate-400 group-hover:text-blue-400 transition-colors"></i>
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Core Libraries -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

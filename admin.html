@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පරිපාලන පැනලය | O/L සත්කාරය</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300">
+
+    <header class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800/80 px-6 py-4 sticky top-0 backdrop-blur-md z-40">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="flex items-center gap-2 text-slate-500 hover:text-blue-500 transition-colors text-sm font-bold">
+                    <i class="fas fa-arrow-left"></i> මුල් පිටුවට
+                </a>
+            </div>
+            <h1 class="text-md font-bold text-slate-900 dark:text-white tracking-tight"><i class="fas fa-user-shield text-blue-500 mr-2"></i>O/L සත්කාරය Admin Panel</h1>
+            <div>
+                <button id="admin-logout-btn" class="hidden bg-red-500/10 text-red-500 font-bold px-4 py-2 rounded-xl text-xs hover:bg-red-500 hover:text-white transition-all">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 flex flex-col items-center justify-center">
+        
+        <div id="admin-login-sec" class="bg-white dark:bg-slate-900 w-full max-w-md p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl transition-all">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto text-xl mb-3 shadow-md"><i class="fas fa-lock"></i></div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">පරිපාලක ඇතුල්වීම</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">දත්ත යාවත්කාලීන කිරීමට ලොග් වන්න.</p>
+            </div>
+            <form id="popup-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5 tracking-wider">Username</label>
+                    <input type="text" id="popup-username" required class="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5 tracking-wider">Password</label>
+                    <input type="password" id="popup-password" required class="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <p id="login-error-msg" class="text-xs font-semibold text-red-500 hidden text-center"><i class="fas fa-exclamation-circle mr-1"></i> පරිපාලක දත්ත වැරදියි!</p>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-lg text-sm">Login</button>
+            </form>
+        </div>
+
+        <div id="admin-dashboard-sec" class="hidden w-full space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-base mb-5 text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3"><i class="fas fa-school mr-2 text-blue-500"></i>සම්මන්ත්‍රණ / පාසල් දත්ත ඇතුළත් කිරීම</h4>
+                        <form id="admin-school-form" class="space-y-4">
+                            <input type="hidden" id="school-edit-index" value="-1">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">පාසලේ නම</label>
+                                <input type="text" id="school-name" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">දිනය (උදා: 2026 පෙබරවාරි 15)</label>
+                                <input type="text" id="school-date" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">සහභාගී වූ ළමුන් සංඛ්‍යාව</label>
+                                <input type="text" id="school-count" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">ප්‍රධාන ඡායාරූප ලින්ක් එක (Cover Image URL)</label>
+                                <input type="url" id="school-img" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <!-- NEW GALLERY INPUT FIELDS -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">අමතර ගැලරි ඡායාරූප (ලින්ක් කමා වලින් වෙන්කර දමන්න - Image URLs separated by commas)</label>
+                                <textarea id="school-gallery" class="w-full bg-slate-50 dark:bg-slate-950 border border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 h-16 resize-none" placeholder="url1, url2, url3"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">YouTube Embed Video Link (https://www.youtube.com/embed/VIDEO_ID)</label>
+                                <input type="url" id="school-video" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500" placeholder="https://www.youtube.com/embed/XXXXXX">
+                            </div>
+                            <button type="submit" id="school-submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md">පාසල සුරකින්න</button>
+                        </form>
+                    </div>
+                    <div class="mt-6">
+                        <h5 class="font-bold text-[11px] uppercase tracking-wider text-slate-400 mb-2">පවත්නා පාසල් ලැයිස්තුව</h5>
+                        <div id="admin-schools-list" class="max-h-52 overflow-y-auto space-y-2 border border-slate-100 dark:border-slate-800/60 p-2 rounded-xl bg-slate-50/50 dark:bg-slate-950/30"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-base mb-5 text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3"><i class="fas fa-user-tie mr-2 text-cyan-500"></i>දේශකයන් / ගුරුවරුන් කළමනාකරණය</h4>
+                        <form id="admin-teacher-form" class="space-y-4">
+                            <input type="hidden" id="teacher-edit-index" value="-1">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">දේශකයාගේ නම</label>
+                                <input type="text" id="teacher-name" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">විශ්වවිද්‍යාලය</label>
+                                <input type="text" id="teacher-uni" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">උපාධිය / පීඨය (උදා: ඉංජිනේරු පීඨය / IT / මැනේජ්මන්ට්)</label>
+                                <input type="text" id="teacher-degree" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">ප්‍රෝෆයිල් ඡායාරූප ලින්ක් එක (Image URL)</label>
+                                <input type="url" id="teacher-img" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">WhatsApp Chat URL (https://wa.me/947xxxxxxxxx)</label>
+                                <input type="url" id="teacher-wa" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <button type="submit" id="teacher-submit-btn" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md">දේශකයා සුරකින්න</button>
+                        </form>
+                    </div>
+                    <div class="mt-6">
+                        <h5 class="font-bold text-[11px] uppercase tracking-wider text-slate-400 mb-2">පවත්නා දේශකයන් ලැයිස්තුව</h5>
+                        <div id="admin-teachers-list" class="max-h-52 overflow-y-auto space-y-2 border border-slate-100 dark:border-slate-800/60 p-2 rounded-xl bg-slate-50/50 dark:bg-slate-950/30"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-950 text-slate-500 py-6 border-t border-slate-200 dark:border-slate-900 text-center text-xs">
+        <p>© 2026 O/L සත්කාරය | සේවා මණ්ඩල පරිපාලනය</p>
+    </footer>
+
+    <!-- Firebase SDK Core Libraries -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
